@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JobTracker – Job Application Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span data-icon="briefcase" data-size="28"></span> JobTracker</div>
+    <nav id="nav">
+      <a href="#" class="active" data-target="top"><span data-icon="home"></span> Dashboard</a>
+      <a href="#" data-target="trackerSection"><span data-icon="file"></span> Applications</a>
+      <a href="#" data-target="upcomingSection"><span data-icon="calendar"></span> Interviews</a>
+      <a href="#" data-soon><span data-icon="building"></span> Companies</a>
+      <a href="#" data-target="todoSection"><span data-icon="check"></span> Tasks</a>
+      <a href="#" data-soon><span data-icon="note"></span> Notes</a>
+      <a href="#" data-soon><span data-icon="user"></span> Resume Hub</a>
+      <a href="#" data-soon><span data-icon="layers"></span> Resources</a>
+    </nav>
+  </aside>
+
+  <div class="content" id="top">
+    <header class="topbar">
+      <div>
+        <h1>Job Application <span class="grad">Tracker</span></h1>
+        <p class="muted">Track applications, interviews and offers — all in one place.</p>
+      </div>
+      <div class="top-right">
+        <div class="datebox"><span data-icon="calendar"></span> <span id="today"></span></div>
+        <button class="round" aria-label="Notifications" data-icon="bell"></button>
+        <button class="round" aria-label="Profile" data-icon="user"></button>
+      </div>
+    </header>
+
+    <section class="stats" id="stats"></section>
+
+    <section class="row3">
+      <div class="card"><h2>Application Funnel</h2><div class="funnel-wrap" id="funnel"></div></div>
+      <div class="card"><h2>Applications by Status</h2><div class="donut-wrap" id="donut"></div></div>
+      <div class="card goal" id="goal"></div>
+    </section>
+
+    <section class="lower">
+      <div class="card" id="trackerSection">
+        <div class="toolbar">
+          <h2>Application Tracker</h2>
+          <label class="search"><span data-icon="search"></span><input id="search" type="search" placeholder="Search company, role or keyword..."></label>
+          <select id="statusFilter" aria-label="Filter by status"></select>
+          <button class="ghost icon" id="sortBtn" aria-label="Toggle sort order" data-icon="sort"></button>
+          <button class="primary" id="addBtn"><span data-icon="plus"></span> Add Application</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Company</th><th>Role</th><th>Applied On</th><th>Status</th><th>Next Step</th><th>Actions</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="side-col">
+        <div class="card" id="upcomingSection"><h2>Upcoming</h2><div id="upcoming"></div></div>
+        <div class="card" id="todoSection">
+          <h2>To-Do List <small id="todoCount"></small></h2>
+          <ul id="todos"></ul>
+          <form id="todoForm"><input id="todoInput" placeholder="Add a task" required><button class="primary icon" aria-label="Add task" data-icon="plus"></button></form>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <dialog id="dialog">
+    <form id="form" method="dialog">
+      <h2 id="dialogTitle">Add Application</h2>
+      <label>Company <input name="company" required></label>
+      <label>Role <input name="role" required></label>
+      <div class="two">
+        <label>Applied on <input name="date" type="date" required></label>
+        <label>Status <select name="status"></select></label>
+      </div>
+      <div class="two">
+        <label>Next step <input name="nextStep" placeholder="e.g. Technical round"></label>
+        <label>Next step date <input name="nextDate" type="date"></label>
+      </div>
+      <div class="actions">
+        <button type="button" id="cancelBtn" class="ghost">Cancel</button>
+        <button type="submit" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
